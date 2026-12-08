@@ -102,7 +102,7 @@ def page(path, title, desc, body, depth=1, schema=(), img='hero/mcure-clinic-tre
 <main id="main">{body}</main>
 <section class="google-review"><div class="wrap"><div><h2>Google Reviews</h2><p>Read patient reviews or share your experience with M-CURE.</p></div><a class="btn pri" href="{GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer">View on Google</a></div></section>
 <footer class="ftr"><div class="wrap fgrid"><div><img src="{P}assets/logo/m-cure-logo.webp" width="171" height="50" alt="M-CURE logo" class="flogo"><p>Physiotherapy and rehabilitation care in Moshi, Pimpri-Chinchwad, led by {e(CFG['doctor'])}.</p></div>
-<div><h3>Quick links</h3><ul><li><a href="{P}">Home</a></li><li><a href="{P}about/">About Us</a></li><li><a href="{P}our-doctors/">Our Doctors</a></li><li><a href="{P}gallery/">Clinic Gallery</a></li><li><a href="{P}blog/">Blog</a></li><li><a href="{P}contact/">Contact Us</a></li></ul></div>
+<div><h3>Quick links</h3><ul><li><a href="{P}">Home</a></li><li><a href="{P}about/">About Us</a></li><li><a href="{P}our-doctors/">Our Doctors</a></li><li><a href="{P}gallery/">Gallery</a></li><li><a href="{P}blog/">Blog</a></li><li><a href="{P}sitemap/">Sitemap</a></li><li><a href="{P}contact/">Contact Us</a></li></ul></div>
 <div><h3>Our services</h3><ul>{foot_s}</ul></div>
 <div><h3>Contact</h3><address>{e(CFG['addr'])}<br><a href="tel:{CFG['phone']}">{CFG['phone_disp']}</a><br><a href="https://wa.me/{CFG['wa']}">WhatsApp us</a></address></div></div>
 <div class="wrap fbot"><span>© {CFG['name']}</span><span><a href="{P}privacy-policy/">Privacy Policy</a> · <a href="{P}terms-and-conditions/">Terms and Conditions</a></span><span>Developed by <a href="tel:+918197473097">Design By Faasadot (8197473097)</a></span></div></footer>
@@ -263,6 +263,122 @@ def other():
     simple('contact', 'Contact M-CURE Physiotherapy Clinic Moshi | Book Appointment', 'Book a physiotherapy appointment at M-CURE, Rama Heights, Nashik-Pune Highway, Moshi, Pimpri-Chinchwad. Call, WhatsApp or send an enquiry.', 'Contact M-CURE', form, 'Contact Us')
     simple('privacy-policy', 'Privacy Policy | M-CURE Physiotherapy', 'Privacy policy of M-CURE Physiotherapy and Rehab Clinic.', 'Privacy Policy', '<p>[Placeholder: policy text to be supplied by the clinic or its legal adviser.] Enquiry details submitted through this website are used only to respond to the enquiry.</p>', 'Privacy Policy')
     simple('terms-and-conditions', 'Terms and Conditions | M-CURE Physiotherapy', 'Terms and conditions for using the M-CURE Physiotherapy and Rehab Clinic website.', 'Terms and Conditions', '<p>[Placeholder: terms to be supplied by the clinic or its legal adviser.] Information on this website is general and does not replace a clinical assessment.</p>', 'Terms and Conditions')
+    clinic_landing_page()
+def clinic_landing_page():
+    P = '../'
+    specialty_rows = [
+        ('Spine & Back Pain Care', 'Slip disc (L4-L5/L5-S1), sciatica, cervical spondylosis, lower back stiffness', 'Spinal mobilization, McKenzie therapy, IFT, core stabilization', '5–10 sessions for acute relief'),
+        ('Knee, Shoulder & Joint Rehab', 'Knee osteoarthritis, frozen shoulder, ligament sprains, plantar fasciitis', 'Ultrasound therapy, joint offloading, progressive resistance training', '8–15 sessions, depending on stiffness'),
+        ('Post-Surgical Rehabilitation', 'Total Knee Replacement (TKR), ACL reconstruction, fracture stiffness', 'Guided range-of-motion (ROM), gait training, scar mobilization', '3–6 weeks structured protocol'),
+        ('Women’s Health & Pelvic Floor', 'Postnatal diastasis recti, pregnancy back pain, pelvic floor weakness', 'Pelvic floor muscle training, biofeedback, core restoration', '6–12 sessions'),
+        ('Sports Injury Physiotherapy', 'Tennis elbow, runner’s knee, rotator cuff strain, ankle sprains', 'Dry needling, kinesio taping, agility and return-to-sport drills', '4–8 sessions'),
+        ('Neurological Physiotherapy', 'Stroke (hemiparesis) recovery, Bell’s palsy, Parkinson’s balance care', 'Neuro-developmental therapy, balance and coordination retraining', 'Ongoing / milestone-based'),
+        ('Ergonomic & Desk-Job Care', 'Tech-neck, upper back knots, carpal tunnel, repetitive strain (RSI)', 'Myofascial release, workstation posture correction, mobility drills', '3–6 sessions'),
+        ('Home Visit Physiotherapy', 'Post-op elderly care, stroke mobility, severe acute back/knee pain', 'Portable electrotherapy and bedside functional mobility training', 'Custom home care plans'),
+    ]
+    treatment_table = '<div class="blog-table-wrap"><table class="blog-table"><thead><tr><th scope="col">Treatment specialty</th><th scope="col">Common conditions</th><th scope="col">Therapy approaches</th><th scope="col">Typical timeframe</th></tr></thead><tbody>'
+    treatment_table += ''.join(
+        '<tr><th scope="row">{}</th><td>{}</td><td>{}</td><td>{}</td></tr>'.format(*(e(cell) for cell in row))
+        for row in specialty_rows)
+    treatment_table += '</tbody></table></div><p class="note">Session counts and timeframes are general estimates. A physiotherapist can discuss an individual plan after assessment.</p>'
+    reasons = [
+        '15+ years of clinical experience: Dr. Ashwinie P. Kashid’s experience and qualifications are listed in her profile.',
+        'Root-cause biomechanical screening: Assessment may include posture, movement, muscle balance, and nerve mobility.',
+        'Rehabilitation approaches: Manual therapy, exercise, and clinic modalities may be considered based on assessment.',
+        'Women’s health and pelvic floor care: Contact the clinic to discuss your needs and available appointments.',
+        'Clear recovery planning: The physiotherapist can explain treatment options and a home exercise plan after assessment.',
+    ]
+    journey = [
+        ('Detailed Pain & Medical History', 'We review your symptoms, daily routine, work posture, and any X-rays or MRI reports.'),
+        ('Physical & Mobility Assessment', 'We assess joint range of motion, muscle strength, nerve tension, and posture.'),
+        ('Treatment Planning', 'Your physiotherapist discusses appropriate treatment options based on the assessment and your comfort.'),
+        ('Guided Home Exercise Plan', 'You receive movements and guidance intended to support your care between sessions.'),
+    ]
+    questions = [
+        ('Which is the best physiotherapy clinic in Moshi Pradhikaran for back and knee pain?', 'M-CURE Physiotherapy and Rehab Clinic in Sector 4, Moshi Pradhikaran provides spine, joint, and rehabilitation services. Contact the clinic to discuss your needs and arrange an assessment.'),
+        ('How can I book an appointment with a physiotherapist near me in Moshi?', f'Call {CFG["phone_disp"]} or use the website booking form to ask about current appointment availability. The clinic is located in Moshi Pradhikaran and serves nearby areas.'),
+        ('Do I need a doctor’s prescription to visit a physiotherapy centre in Moshi Pradhikaran?', 'A referral is not required to request an initial assessment. Your physiotherapist can advise if medical review or imaging is appropriate for your symptoms.'),
+        ('How many physiotherapy sessions are typically needed for recovery?', 'The number of sessions depends on the condition, assessment findings, and progress. Your physiotherapist can discuss an appropriate plan with you.'),
+        ('Does M-CURE Physiotherapy offer home visits near Moshi Pradhikaran?', 'Home physiotherapy may be available in nearby areas. Please call to confirm coverage and appointment availability for your address.'),
+        ('How long does each physiotherapy session last?', 'Session length can vary by appointment and treatment plan. Please contact the clinic to confirm current session timing.'),
+        ('Can physiotherapy help with slip disc and sciatica without surgery?', 'Physiotherapy may help manage some cases of back pain and sciatica. Treatment should be based on an individual assessment; seek medical advice for severe or worsening symptoms.'),
+        ('What should I wear and bring to my first physiotherapy appointment?', 'Wear comfortable clothing that allows access to the area being assessed. Bring any relevant X-rays, MRI reports, prescriptions, or discharge summaries you already have.'),
+        ('Do you provide women’s health and postnatal physiotherapy in Moshi?', 'The clinic’s service information includes women’s health and pelvic floor care. Contact M-CURE to discuss your needs and confirm appointment availability.'),
+        ('What electrotherapy and rehabilitation equipment is available at the clinic?', 'Available equipment and treatment options depend on the clinic and your assessment. Please contact the clinic to confirm current facilities and suitability for your needs.'),
+        ('Is physiotherapy painful?', 'Treatment should be discussed with your physiotherapist and adjusted to your comfort. Tell them if an exercise or technique causes sharp or worsening pain.'),
+        ('What are the clinic timings and exact location of M-CURE Physiotherapy?', f'The clinic is at {CFG["addr"]}. Please call {CFG["phone_disp"]} to confirm current opening hours.'),
+    ]
+    inner = f'''<p>Regain pain-free movement, rebuild strength, and recover with individualized physiotherapy at M-CURE Physiotherapy and Rehab Clinic in Moshi Pradhikaran, Pimpri-Chinchwad. Led by {e(CFG['doctor'])} ({e(CFG['quals'])}), the clinic provides one-on-one rehabilitation focused on assessment and your recovery goals.</p>
+<p>Conveniently located at {e(CFG['addr'])}, M-CURE serves working professionals, older adults, athletes, and families from nearby areas including Spine Road, Bhosari, and Chikhali. Contact the clinic to confirm appointment and home-visit availability.</p>
+<ul><li><a href="{GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer">Read patient reviews on Google</a></li><li>Call to confirm current appointment availability and home visits.</li><li>One-on-one assessment with a consultant physiotherapist.</li></ul>
+<h2>Why Patients Choose M-CURE as Their Physiotherapist in Moshi Pradhikaran</h2>
+<p>When searching for a physiotherapist near you, clinical assessment and personalized attention can help guide appropriate care.</p>
+<ul>{''.join(f'<li>{label(reason)}</li>' for reason in reasons)}</ul>
+<h2>Specialized Treatments &amp; Recovery Timelines</h2>
+<p>Care may combine manual therapy and progressive exercise across the clinic’s service areas. Treatment and timeframes vary by individual assessment.</p>
+{treatment_table}
+<h2>Meet Your Physiotherapist – {e(CFG['doctor'])}</h2>
+<p><strong>Qualifications:</strong> {e(CFG['quals'])} · <strong>Role:</strong> {e(CFG['role'])} · 15+ years of clinical experience (as stated by the clinic).</p>
+<p>{BIO1}</p>
+<blockquote><p>“True physiotherapy goes beyond switching on a machine for 15 minutes. My goal at M-CURE Physiotherapy is to identify why a joint or muscle is overloaded, relieve your immediate pain safely, and teach you the exact movements needed so the pain never comes back.”</p><footer>— {e(CFG['doctor'])}</footer></blockquote>
+<h2>Your 4-Step Recovery Journey</h2>
+<ol>{''.join(f'<li><strong>{e(heading)}:</strong> {e(description)}</li>' for heading, description in journey)}</ol>
+<h2>Consultation &amp; Session Fee Guide</h2>
+<p>For current consultation, follow-up, rehabilitation package, and home-visit fees, please contact the clinic. Prices and package availability were not supplied for this page.</p>
+<h2>Frequently Asked Questions</h2>{faqs([{'q': q, 'a': a} for q, a in questions])}
+<h2>Book Your Appointment at M-CURE Physiotherapy</h2>
+<p>To discuss physiotherapy in Moshi Pradhikaran, contact M-CURE Physiotherapy and Rehab Clinic. Please confirm current clinic hours, fees, and service availability when booking.</p>
+<ul><li><strong>Clinic:</strong> {e(CFG['name'])}</li><li><strong>Lead physiotherapist:</strong> {e(CFG['doctor'])} ({e(CFG['quals'])})</li><li><strong>Address:</strong> {e(CFG['addr'])}</li><li><strong>Service areas:</strong> {e(', '.join(CFG['areas']))}</li><li><strong>Phone / WhatsApp:</strong> <a href="tel:{CFG['phone']}">{CFG['phone_disp']}</a> / <a href="https://wa.me/{CFG['wa']}">WhatsApp</a></li></ul>
+<div class="btns"><a class="btn pri" href="{P}contact/#book">Book an Appointment</a><a class="btn call" href="tel:{CFG['phone']}">Call {CFG['phone_disp']}</a></div>'''
+    simple(
+        'physiotherapy-clinic-in-moshi-pradhikaran',
+        'Best Physiotherapy Clinic in Moshi Pradhikaran | M-CURE',
+        'Looking for a trusted physiotherapist in Moshi Pradhikaran? M-CURE offers spine care, joint rehabilitation, women’s health, and home visits near Spine Road.',
+        f'Trusted Physiotherapy Clinic in Moshi Pradhikaran – M-CURE Physiotherapy',
+        inner,
+        'Physiotherapy Clinic in Moshi Pradhikaran',
+    )
+def sitemap_entries():
+    main_pages = [
+        ('Home', ''),
+        ('About M-CURE', 'about/'),
+        ('Our Doctors', 'our-doctors/'),
+        ('Services', 'services/'),
+        ('Physiotherapy Blog', 'blog/'),
+        ('Contact', 'contact/'),
+        ('FAQs', 'faqs/'),
+        ('Gallery', 'gallery/'),
+        ('Privacy Policy', 'privacy-policy/'),
+        ('Terms and Conditions', 'terms-and-conditions/'),
+        ('Physiotherapy Clinic in Moshi Pradhikaran', 'physiotherapy-clinic-in-moshi-pradhikaran/'),
+        ('Sitemap', 'sitemap/'),
+    ]
+    service_pages = [(s['short'], s['slug'] + '/') for s in S]
+    blog_articles = [(post['title'], 'blog/' + post['slug'] + '/') for post in BLOGS]
+    return main_pages, service_pages, blog_articles
+def sitemap_page(main_pages, service_pages, blog_articles):
+    P = '../'
+    def cards(items):
+        return '<div class="sitemap-grid">' + ''.join(
+            f'<a class="sitemap-card" href="{P}{e(path)}"><span class="sitemap-arrow" aria-hidden="true">›</span><span>{e(name)}</span></a>'
+            for name, path in items
+        ) + '</div>'
+    def group(title, items):
+        return f'<section class="sitemap-group"><h2>{e(title)}</h2>{cards(items)}</section>'
+    body = crumb(P, [('Sitemap', None)]) + f'''<section class="sec sitemap-page"><div class="wrap sitemap-wrap">
+<h1>Sitemap</h1>
+<p class="sitemap-intro">Browse all M-CURE Physiotherapy pages, services, and blog articles. For search engines, see the <a href="{P}sitemap.xml">XML sitemap</a>.</p>
+{group('Main Pages', main_pages)}
+{group('Physiotherapy Services', service_pages)}
+{group('Blog Articles', blog_articles)}
+</div></section>'''
+    page(
+        'sitemap',
+        'Sitemap | M-CURE Physiotherapy',
+        'Browse all M-CURE Physiotherapy pages, services, and blog articles in Moshi Pradhikaran.',
+        body,
+        crumbs=[('Home', ''), ('Sitemap', 'sitemap/')],
+    )
 def blog_pages():
     cards = ''.join(
         f'<a class="blog-card" href="{post["slug"]}/"><h2>{e(post["title"])}</h2>'
@@ -325,7 +441,9 @@ if D.exists(): shutil.rmtree(D)
 D.mkdir(); shutil.copytree(R / 'assets', D / 'assets', dirs_exist_ok=True)
 home(); other(); blog_pages()
 for i, s in enumerate(S): service_page(i, s)
-urls = ['', 'about/', 'our-doctors/', 'services/', 'gallery/', 'faqs/', 'contact/', 'privacy-policy/', 'terms-and-conditions/', 'blog/'] + [s['slug'] + '/' for s in S] + [f'blog/{post["slug"]}/' for post in BLOGS]
+main_pages, service_pages, blog_articles = sitemap_entries()
+sitemap_page(main_pages, service_pages, blog_articles)
+urls = [path for _, path in main_pages] + [path for _, path in service_pages] + [path for _, path in blog_articles]
 (D / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{CFG["site"]}/{u}</loc></url>' for u in urls) + '</urlset>')
 (D / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {CFG["site"]}/sitemap.xml\n')
 
