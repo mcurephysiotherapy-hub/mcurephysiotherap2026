@@ -1,0 +1,26 @@
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://mcurephysiotherapy.in%{REQUEST_URI} [R=301,L,NE]
+
+RewriteRule ^about-us/?$ /about/ [R=301,L,NC]
+RewriteRule ^our-physiotherapist/?$ /our-doctors/ [R=301,L,NC]
+RewriteRule ^clinic-gallery/?$ /gallery/ [R=301,L,NC]
+RewriteRule ^contact-us/?$ /contact/ [R=301,L,NC]
+RewriteRule ^appointment/?$ /contact/ [R=301,L,NC]
+
+RewriteRule ^orthopedic-physiotherapy-moshi/?$ /orthopedic-physiotherapy/ [R=301,L,NC]
+RewriteRule ^back-pain-physiotherapy-moshi/?$ /back-pain-sciatica/ [R=301,L,NC]
+RewriteRule ^neck-pain-physiotherapy-moshi/?$ /neck-pain-treatment/ [R=301,L,NC]
+RewriteRule ^sports-injury-rehab-moshi/?$ /sports-injury-rehabilitation/ [R=301,L,NC]
+RewriteRule ^post-surgical-rehabilitation-moshi/?$ /post-surgical-rehabilitation/ [R=301,L,NC]
+RewriteRule ^joint-arthritis-rehabilitation-moshi/?$ /joint-arthritis-rehabilitation/ [R=301,L,NC]
+RewriteRule ^neurological-physiotherapy-moshi/?$ /neurological-physiotherapy/ [R=301,L,NC]
+RewriteRule ^womens-health-physiotherapy-moshi/?$ /womens-health-pelvic-floor/ [R=301,L,NC]
+RewriteRule ^manual-therapy-moshi/?$ /manual-therapy/ [R=301,L,NC]
+RewriteRule ^home-physiotherapy-moshi/?$ /home-physiotherapy/ [R=301,L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ $1/index.html [L]

@@ -1,0 +1,1 @@
+{"name":"mcure-website","version":"1.0.0","private":true,"scripts":{"make":"python build.py","serve":"python -m http.server 8080 -d dist"}}
