@@ -86,7 +86,7 @@ nav#nav .btn{padding:9px 16px;font-size:.88rem}@media(max-width:1180px){nav#nav 
 .sitemap-arrow{flex:none;color:var(--teal);font-size:1.55rem;font-weight:600;line-height:1}
 .sitemap-card:hover,.sitemap-card:focus-visible{border-color:var(--teal);background:var(--grey);color:var(--navy);box-shadow:0 10px 24px rgba(18,52,90,.08)}
 .sitemap-card:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-@media(min-width:701px) and (max-width:980px){.sitemap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(min-width:701px) and (max-width:760px){.sitemap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media(max-width:700px){.sitemap-grid{grid-template-columns:1fr;gap:14px}.sitemap-group{margin-bottom:32px}.sitemap-card{min-height:64px;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){.sitemap-card{transition:none}}
 

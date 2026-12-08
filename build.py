@@ -75,7 +75,7 @@ def page(path, title, desc, body, depth=1, schema=(), img='hero/mcure-clinic-tre
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{CFG['site']}/assets/{img}"><meta property="og:site_name" content="{CFG['name']}">
 <link rel="icon" href="{P}assets/logo/m-cure-logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"><link rel="stylesheet" href="{P}assets/style.css?v=20261208-2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"><link rel="stylesheet" href="{P}assets/style.css?v=20261208-3">
 <style>
 .service-layout{{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;max-width:1200px;margin:0 auto;padding:0 20px 36px}}
 .service-main{{min-width:0}}.service-sidebar{{position:sticky;top:96px;display:grid;gap:18px}}
