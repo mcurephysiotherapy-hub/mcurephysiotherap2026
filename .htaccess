@@ -1,0 +1,5 @@
+RewriteEngine On
+
+RewriteRule ^dist/ - [L]
+RewriteRule ^$ dist/index.html [L]
+RewriteRule ^(.+)$ dist/$1 [L]
