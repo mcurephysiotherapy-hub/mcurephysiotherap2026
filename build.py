@@ -105,11 +105,11 @@ def page(path, title, desc, body, depth=1, schema=(), img='hero/mcure-clinic-tre
 <div><h3>Quick links</h3><ul><li><a href="{P}">Home</a></li><li><a href="{P}about/">About Us</a></li><li><a href="{P}our-doctors/">Our Doctors</a></li><li><a href="{P}gallery/">Gallery</a></li><li><a href="{P}blog/">Blog</a></li><li><a href="{P}sitemap/">Sitemap</a></li><li><a href="{P}contact/">Contact Us</a></li></ul></div>
 <div><h3>Our services</h3><ul>{foot_s}</ul></div>
 <div><h3>Contact</h3><address>{e(CFG['addr'])}<br><a href="tel:{CFG['phone']}">{CFG['phone_disp']}</a><br><a href="https://wa.me/{CFG['wa']}">WhatsApp us</a></address></div></div>
-<div class="wrap fbot"><span>© {CFG['name']}</span><span><a href="{P}privacy-policy/">Privacy Policy</a> · <a href="{P}terms-and-conditions/">Terms and Conditions</a></span><span>Developed by <a href="tel:+918197473097">Design By Faasadot (8197473097)</a></span></div></footer>
+<div class="wrap fbot"><span>Â© {CFG['name']}</span><span><a href="{P}privacy-policy/">Privacy Policy</a> Â· <a href="{P}terms-and-conditions/">Terms and Conditions</a></span><span>Developed by <a href="tel:+918197473097">Design By Faasadot (8197473097)</a></span></div></footer>
 <a class="wafloat" href="https://wa.me/{CFG['wa']}" aria-label="Chat on WhatsApp">WhatsApp</a>
 <div class="mbar"><a href="tel:{CFG['phone']}">Call</a><a href="https://wa.me/{CFG['wa']}">WhatsApp</a><a href="{P}contact/#book" class="hl">Book Appointment</a></div>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
-<button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+<button class="back-to-top" type="button" aria-label="Back to top">â†‘</button>
 <script src="{P}assets/site.js?v=20261124" defer></script></body></html>'''
     out = D / path / 'index.html'; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(h, encoding='utf8')
 def crumb(P, trail):
@@ -206,7 +206,7 @@ def service_page(i, s):
     svc = {'@context':'https://schema.org','@type':'Service','name':s['short'],'description':s['desc'],'serviceType':s['short'],'provider':{'@id':CFG['site']+'/#clinic'},'areaServed':[{'@type':'Place','name':a} for a in CFG['areas']],'url':f"{CFG['site']}/{s['slug']}/"}
     page(s['slug'], s['title'], s['desc'], body, schema=[svc, faq_ld(s['faq'])], img='IMG/' + quote(s['short'] + '.webp', safe=''), crumbs=[('Home',''),('Services','services/'),(s['short'],s['slug']+'/')])
 BIO1 = 'With over 15 years of hands-on clinical experience, Dr. Ashwini Jadhav leads M-CURE Physiotherapy & Rehab Clinic with a singular focus: providing personalized, evidence-based rehabilitation that treats the root cause of your pain, not just the symptoms.'
-BIO2 = 'Over the past 15 years in clinical practice, I have had the privilege of helping thousands of patients recover from injuries, manage chronic pain, and regain their independence. My journey in physiotherapy began with a deep fascination with how the human body heals and moves—and a commitment to ensuring every patient feels heard, understood, and supported throughout their recovery.'
+BIO2 = 'Over the past 15 years in clinical practice, I have had the privilege of helping thousands of patients recover from injuries, manage chronic pain, and regain their independence. My journey in physiotherapy began with a deep fascination with how the human body heals and movesâ€”and a commitment to ensuring every patient feels heard, understood, and supported throughout their recovery.'
 BIO3 = 'At M-CURE Physiotherapy & Rehab Clinic, there are no cookie-cutter routines. Whether you are recovering from surgery, managing a sports injury, or dealing with everyday back and neck pain, I take the time to thoroughly assess your condition and design a customized treatment plan that fits your lifestyle and long-term health goals.'
 DOC = f'<img src="{{P}}assets/doctor/dr-ashwini-consultant-physiotherapist.webp" alt="{CFG["doctor"]}, Consultant Physiotherapist at M-CURE clinic, Moshi" class="doc" loading="lazy" width="800" height="704">'
 CONDS = [('Back pain & slip disc',1),('Sciatica',1),('Neck pain & cervical spondylosis',2),('Tech-neck & posture',2),('Frozen shoulder',0),('Tendon & ligament injuries',0),('Knee & hip osteoarthritis',5),('Rheumatoid arthritis',5),('Sports injuries & ACL',3),('Post-fracture stiffness',0),('Knee & hip replacement recovery',4),('Stroke rehabilitation',6),("Parkinson's disease",6),("Bell's palsy",6),('Pelvic floor & postnatal recovery',7),('Bedbound & elderly care at home',9)]
@@ -229,7 +229,7 @@ def home():
 <div class="fc"><strong>Individualized exercise programs.</strong> A home exercise plan with sets, repetitions and precautions.</div>
 <div class="fc"><strong>Patient-focused care.</strong> Every patient is heard, understood and supported through recovery.</div>
 <div class="fc"><strong>Clinic and home options.</strong> Home-visit physiotherapy for patients who find travel difficult (areas to be confirmed).</div></div></div></section>
-<section class="sec alt"><div class="wrap two"><img src="assets/doctor/dr-ashwini-consultant-physiotherapist.webp" alt="{CFG['doctor']}, {CFG['role']}" class="doc" loading="lazy" width="800" height="704"><div><h2>Meet Our Physiotherapist</h2><h3>{CFG['doctor']}</h3><p class="note">{CFG['role']} · {CFG['quals']}</p><p>{BIO1}</p><a class="btn pri" href="our-doctors/">Meet Our Physiotherapist</a></div></div></section>
+<section class="sec alt"><div class="wrap two"><img src="assets/doctor/dr-ashwini-consultant-physiotherapist.webp" alt="{CFG['doctor']}, {CFG['role']}" class="doc" loading="lazy" width="800" height="704"><div><h2>Meet Our Physiotherapist</h2><h3>{CFG['doctor']}</h3><p class="note">{CFG['role']} Â· {CFG['quals']}</p><p>{BIO1}</p><a class="btn pri" href="our-doctors/">Meet Our Physiotherapist</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>Your Journey Towards Better Movement</h2><ol class="journey">{''.join(f'<li><span class="num">{n+1}</span><h3>{t}</h3><p>{d}</p></li>' for n,(t,d) in enumerate(STEPS))}</ol></div></section>
 <section class="sec alt"><div class="wrap"><h2>Explore Our Physiotherapy Clinic</h2>{gallery(P)}<p><a class="lnk" href="gallery/">View full gallery</a></p></div></section>
 <section class="sec"><div class="wrap two"><div><h2>Physiotherapy Care at Your Doorstep</h2><p>For patients recovering from surgery, living with paralysis or advanced age-related frailty, travelling to a clinic can be hard. M-CURE's home-visit service is described on its own page, including post-operative recovery, stroke and neurological rehabilitation, geriatric fall prevention and bedbound care.</p><p class="note">Home visits are offered across areas listed on the service page; please call to confirm availability for your address.</p><a class="btn pri" href="home-physiotherapy/">Enquire About Home Physiotherapy</a></div><img src="assets/clinic/mcure-clinic-entrance-signage.webp" alt="{ALT['clinic-entrance-signage']}" class="himg" loading="lazy"></div></section>
@@ -250,7 +250,7 @@ def other():
     inner = f'<p>{BIO1}</p><div class="two"><div><h2>Our approach</h2><p>{BIO3}</p></div>{img("treatment-room-wide", ALT["treatment-room-wide"])}</div><h2>Meet our physiotherapist</h2><div class="two">{DOC.replace("{P}", P)}<div><h3>{CFG["doctor"]}</h3><p class="note">{CFG["role"]}</p><p>{BIO2}</p><a class="btn pri" href="{P}our-doctors/">Full profile</a></div></div><h2>Services at M-CURE</h2>{card_services(P)}'
     simple('about', 'About M-CURE Physiotherapy and Rehab Clinic | Moshi, Pimpri-Chinchwad', 'Learn about M-CURE Physiotherapy and Rehab Clinic in Moshi, PCMC: personalized, evidence-based rehabilitation led by Dr.Ashwinie P Kashid.', 'About M-CURE Physiotherapy and Rehab Clinic', inner, 'About Us')
     pm = {'@context':'https://schema.org','@type':'Person','name':CFG['doctor'],'jobTitle':CFG['role'],'worksFor':{'@id':CFG['site']+'/#clinic'},'image':CFG['site']+'/assets/doctor/dr-ashwini-consultant-physiotherapist.webp'}
-    inner = f'<div class="two">{DOC.replace("{P}", P)}<div><p class="note">{CFG["role"]} · {CFG["quals"]} <em>(as shown on clinic signage; to be confirmed)</em></p><p>{BIO1}</p></div></div><h2>Professional profile</h2><p>{BIO2}</p><p>{BIO3}</p><h2>Experience</h2><p>15+ years of clinical practice (as stated by the clinic).</p><h2>Areas of clinical interest</h2><p>[To be confirmed by the clinic.] The clinic\'s service pages cover orthopedic, spine, sports, post-surgical, neurological, women\'s health and home physiotherapy.</p><a class="btn pri" href="{P}appointment/">Book an Appointment</a>'
+    inner = f'<div class="two">{DOC.replace("{P}", P)}<div><p class="note">{CFG["role"]} Â· {CFG["quals"]} <em>(as shown on clinic signage; to be confirmed)</em></p><p>{BIO1}</p></div></div><h2>Professional profile</h2><p>{BIO2}</p><p>{BIO3}</p><h2>Experience</h2><p>15+ years of clinical practice (as stated by the clinic).</p><h2>Areas of clinical interest</h2><p>[To be confirmed by the clinic.] The clinic\'s service pages cover orthopedic, spine, sports, post-surgical, neurological, women\'s health and home physiotherapy.</p><a class="btn pri" href="{P}appointment/">Book an Appointment</a>'
     simple('our-doctors', f'{CFG["doctor"]} | Physiotherapist in Moshi | M-CURE', f'Meet {CFG["doctor"]}, Consultant Physiotherapist at M-CURE Physiotherapy and Rehab Clinic, Moshi, Pimpri-Chinchwad.', f'{CFG["doctor"]}, {CFG["role"]}', inner, 'Our Doctors', schema=[pm])
     simple('services', 'Physiotherapy Services in Moshi, PCMC | M-CURE Clinic', 'All physiotherapy and rehabilitation services at M-CURE in Moshi: orthopedic, back pain, neck pain, sports, post-surgical, arthritis, neuro, women\'s health, manual and home physiotherapy.', 'Comprehensive Physiotherapy &amp; Rehabilitation Services', card_services(P), 'Services')
     g = ''.join(f'<h2><a href="{P}{s["slug"]}/">{e(s["short"])}</a></h2>{faqs(s["faq"])}' for s in S)
@@ -267,13 +267,13 @@ def other():
 def clinic_landing_page():
     P = '../'
     specialty_rows = [
-        ('Spine & Back Pain Care', 'Slip disc (L4-L5/L5-S1), sciatica, cervical spondylosis, lower back stiffness', 'Spinal mobilization, McKenzie therapy, IFT, core stabilization', '5–10 sessions for acute relief'),
-        ('Knee, Shoulder & Joint Rehab', 'Knee osteoarthritis, frozen shoulder, ligament sprains, plantar fasciitis', 'Ultrasound therapy, joint offloading, progressive resistance training', '8–15 sessions, depending on stiffness'),
-        ('Post-Surgical Rehabilitation', 'Total Knee Replacement (TKR), ACL reconstruction, fracture stiffness', 'Guided range-of-motion (ROM), gait training, scar mobilization', '3–6 weeks structured protocol'),
-        ('Women’s Health & Pelvic Floor', 'Postnatal diastasis recti, pregnancy back pain, pelvic floor weakness', 'Pelvic floor muscle training, biofeedback, core restoration', '6–12 sessions'),
-        ('Sports Injury Physiotherapy', 'Tennis elbow, runner’s knee, rotator cuff strain, ankle sprains', 'Dry needling, kinesio taping, agility and return-to-sport drills', '4–8 sessions'),
-        ('Neurological Physiotherapy', 'Stroke (hemiparesis) recovery, Bell’s palsy, Parkinson’s balance care', 'Neuro-developmental therapy, balance and coordination retraining', 'Ongoing / milestone-based'),
-        ('Ergonomic & Desk-Job Care', 'Tech-neck, upper back knots, carpal tunnel, repetitive strain (RSI)', 'Myofascial release, workstation posture correction, mobility drills', '3–6 sessions'),
+        ('Spine & Back Pain Care', 'Slip disc (L4-L5/L5-S1), sciatica, cervical spondylosis, lower back stiffness', 'Spinal mobilization, McKenzie therapy, IFT, core stabilization', '5â€“10 sessions for acute relief'),
+        ('Knee, Shoulder & Joint Rehab', 'Knee osteoarthritis, frozen shoulder, ligament sprains, plantar fasciitis', 'Ultrasound therapy, joint offloading, progressive resistance training', '8â€“15 sessions, depending on stiffness'),
+        ('Post-Surgical Rehabilitation', 'Total Knee Replacement (TKR), ACL reconstruction, fracture stiffness', 'Guided range-of-motion (ROM), gait training, scar mobilization', '3â€“6 weeks structured protocol'),
+        ('Womenâ€™s Health & Pelvic Floor', 'Postnatal diastasis recti, pregnancy back pain, pelvic floor weakness', 'Pelvic floor muscle training, biofeedback, core restoration', '6â€“12 sessions'),
+        ('Sports Injury Physiotherapy', 'Tennis elbow, runnerâ€™s knee, rotator cuff strain, ankle sprains', 'Dry needling, kinesio taping, agility and return-to-sport drills', '4â€“8 sessions'),
+        ('Neurological Physiotherapy', 'Stroke (hemiparesis) recovery, Bellâ€™s palsy, Parkinsonâ€™s balance care', 'Neuro-developmental therapy, balance and coordination retraining', 'Ongoing / milestone-based'),
+        ('Ergonomic & Desk-Job Care', 'Tech-neck, upper back knots, carpal tunnel, repetitive strain (RSI)', 'Myofascial release, workstation posture correction, mobility drills', '3â€“6 sessions'),
         ('Home Visit Physiotherapy', 'Post-op elderly care, stroke mobility, severe acute back/knee pain', 'Portable electrotherapy and bedside functional mobility training', 'Custom home care plans'),
     ]
     treatment_table = '<div class="blog-table-wrap"><table class="blog-table"><thead><tr><th scope="col">Treatment specialty</th><th scope="col">Common conditions</th><th scope="col">Therapy approaches</th><th scope="col">Typical timeframe</th></tr></thead><tbody>'
@@ -282,10 +282,10 @@ def clinic_landing_page():
         for row in specialty_rows)
     treatment_table += '</tbody></table></div><p class="note">Session counts and timeframes are general estimates. A physiotherapist can discuss an individual plan after assessment.</p>'
     reasons = [
-        '15+ years of clinical experience: Dr. Ashwinie P. Kashid’s experience and qualifications are listed in her profile.',
+        '15+ years of clinical experience: Dr. Ashwinie P. Kashidâ€™s experience and qualifications are listed in her profile.',
         'Root-cause biomechanical screening: Assessment may include posture, movement, muscle balance, and nerve mobility.',
         'Rehabilitation approaches: Manual therapy, exercise, and clinic modalities may be considered based on assessment.',
-        'Women’s health and pelvic floor care: Contact the clinic to discuss your needs and available appointments.',
+        'Womenâ€™s health and pelvic floor care: Contact the clinic to discuss your needs and available appointments.',
         'Clear recovery planning: The physiotherapist can explain treatment options and a home exercise plan after assessment.',
     ]
     journey = [
@@ -297,13 +297,13 @@ def clinic_landing_page():
     questions = [
         ('Which is the best physiotherapy clinic in Moshi Pradhikaran for back and knee pain?', 'M-CURE Physiotherapy and Rehab Clinic in Sector 4, Moshi Pradhikaran provides spine, joint, and rehabilitation services. Contact the clinic to discuss your needs and arrange an assessment.'),
         ('How can I book an appointment with a physiotherapist near me in Moshi?', f'Call {CFG["phone_disp"]} or use the website booking form to ask about current appointment availability. The clinic is located in Moshi Pradhikaran and serves nearby areas.'),
-        ('Do I need a doctor’s prescription to visit a physiotherapy centre in Moshi Pradhikaran?', 'A referral is not required to request an initial assessment. Your physiotherapist can advise if medical review or imaging is appropriate for your symptoms.'),
+        ('Do I need a doctorâ€™s prescription to visit a physiotherapy centre in Moshi Pradhikaran?', 'A referral is not required to request an initial assessment. Your physiotherapist can advise if medical review or imaging is appropriate for your symptoms.'),
         ('How many physiotherapy sessions are typically needed for recovery?', 'The number of sessions depends on the condition, assessment findings, and progress. Your physiotherapist can discuss an appropriate plan with you.'),
         ('Does M-CURE Physiotherapy offer home visits near Moshi Pradhikaran?', 'Home physiotherapy may be available in nearby areas. Please call to confirm coverage and appointment availability for your address.'),
         ('How long does each physiotherapy session last?', 'Session length can vary by appointment and treatment plan. Please contact the clinic to confirm current session timing.'),
         ('Can physiotherapy help with slip disc and sciatica without surgery?', 'Physiotherapy may help manage some cases of back pain and sciatica. Treatment should be based on an individual assessment; seek medical advice for severe or worsening symptoms.'),
         ('What should I wear and bring to my first physiotherapy appointment?', 'Wear comfortable clothing that allows access to the area being assessed. Bring any relevant X-rays, MRI reports, prescriptions, or discharge summaries you already have.'),
-        ('Do you provide women’s health and postnatal physiotherapy in Moshi?', 'The clinic’s service information includes women’s health and pelvic floor care. Contact M-CURE to discuss your needs and confirm appointment availability.'),
+        ('Do you provide womenâ€™s health and postnatal physiotherapy in Moshi?', 'The clinicâ€™s service information includes womenâ€™s health and pelvic floor care. Contact M-CURE to discuss your needs and confirm appointment availability.'),
         ('What electrotherapy and rehabilitation equipment is available at the clinic?', 'Available equipment and treatment options depend on the clinic and your assessment. Please contact the clinic to confirm current facilities and suitability for your needs.'),
         ('Is physiotherapy painful?', 'Treatment should be discussed with your physiotherapist and adjusted to your comfort. Tell them if an exercise or technique causes sharp or worsening pain.'),
         ('What are the clinic timings and exact location of M-CURE Physiotherapy?', f'The clinic is at {CFG["addr"]}. Please call {CFG["phone_disp"]} to confirm current opening hours.'),
@@ -315,12 +315,12 @@ def clinic_landing_page():
 <p>When searching for a physiotherapist near you, clinical assessment and personalized attention can help guide appropriate care.</p>
 <ul>{''.join(f'<li>{label(reason)}</li>' for reason in reasons)}</ul>
 <h2>Specialized Treatments &amp; Recovery Timelines</h2>
-<p>Care may combine manual therapy and progressive exercise across the clinic’s service areas. Treatment and timeframes vary by individual assessment.</p>
+<p>Care may combine manual therapy and progressive exercise across the clinicâ€™s service areas. Treatment and timeframes vary by individual assessment.</p>
 {treatment_table}
-<h2>Meet Your Physiotherapist – {e(CFG['doctor'])}</h2>
-<p><strong>Qualifications:</strong> {e(CFG['quals'])} · <strong>Role:</strong> {e(CFG['role'])} · 15+ years of clinical experience (as stated by the clinic).</p>
+<h2>Meet Your Physiotherapist â€“ {e(CFG['doctor'])}</h2>
+<p><strong>Qualifications:</strong> {e(CFG['quals'])} Â· <strong>Role:</strong> {e(CFG['role'])} Â· 15+ years of clinical experience (as stated by the clinic).</p>
 <p>{BIO1}</p>
-<blockquote><p>“True physiotherapy goes beyond switching on a machine for 15 minutes. My goal at M-CURE Physiotherapy is to identify why a joint or muscle is overloaded, relieve your immediate pain safely, and teach you the exact movements needed so the pain never comes back.”</p><footer>— {e(CFG['doctor'])}</footer></blockquote>
+<blockquote><p>â€œTrue physiotherapy goes beyond switching on a machine for 15 minutes. My goal at M-CURE Physiotherapy is to identify why a joint or muscle is overloaded, relieve your immediate pain safely, and teach you the exact movements needed so the pain never comes back.â€</p><footer>â€” {e(CFG['doctor'])}</footer></blockquote>
 <h2>Your 4-Step Recovery Journey</h2>
 <ol>{''.join(f'<li><strong>{e(heading)}:</strong> {e(description)}</li>' for heading, description in journey)}</ol>
 <h2>Consultation &amp; Session Fee Guide</h2>
@@ -333,8 +333,8 @@ def clinic_landing_page():
     simple(
         'physiotherapy-clinic-in-moshi-pradhikaran',
         'Best Physiotherapy Clinic in Moshi Pradhikaran | M-CURE',
-        'Looking for a trusted physiotherapist in Moshi Pradhikaran? M-CURE offers spine care, joint rehabilitation, women’s health, and home visits near Spine Road.',
-        f'Trusted Physiotherapy Clinic in Moshi Pradhikaran – M-CURE Physiotherapy',
+        'Looking for a trusted physiotherapist in Moshi Pradhikaran? M-CURE offers spine care, joint rehabilitation, womenâ€™s health, and home visits near Spine Road.',
+        f'Trusted Physiotherapy Clinic in Moshi Pradhikaran â€“ M-CURE Physiotherapy',
         inner,
         'Physiotherapy Clinic in Moshi Pradhikaran',
     )
@@ -360,7 +360,7 @@ def sitemap_page(main_pages, service_pages, blog_articles):
     P = '../'
     def cards(items):
         return '<div class="sitemap-grid">' + ''.join(
-            f'<a class="sitemap-card" href="{P}{e(path)}"><span class="sitemap-arrow" aria-hidden="true">›</span><span>{e(name)}</span></a>'
+            f'<a class="sitemap-card" href="{P}{e(path)}"><span class="sitemap-arrow" aria-hidden="true">â€º</span><span>{e(name)}</span></a>'
             for name, path in items
         ) + '</div>'
     def group(title, items):
@@ -407,6 +407,9 @@ def blog_pages():
             body += ''.join(f'<p>{e(p)}</p>' for p in post['intro'])
             body += ''.join(blog_section(section) for section in post['sections'])
             faq_items = next((section['faqs'] for section in post['sections'] if section.get('faqs')), [])
+        if post.get('related_links'):
+            links = ''.join(f'<li><a href="{P}{e(link["path"])}">{e(link["title"])}</a></li>' for link in post['related_links'])
+            body += f'<section class="blog-section related-reading"><h2>Related M-CURE Resources</h2><ul>{links}</ul></section>'
         body += '</div></article>'
         body += f'''<section class="cta"><div class="wrap"><h2>{e(post["cta_heading"])}</h2><p>{e(post["cta_paragraph"])}</p>
 <div class="btns"><a class="btn pri" href="{P}appointment/">Book an Appointment</a><a class="btn ghost" href="tel:{CFG['phone']}">Call {CFG['phone_disp']}</a></div></div></section>'''
@@ -431,7 +434,7 @@ def review():
         for t in texts:
             for sent in re.split(r'(?<=[.!?])\s+', t):
                 if pat.search(sent) and sent not in seen: seen.append(sent)
-        o.append(f'\n## {s["short"]} (`/{s["slug"]}/`)\n' + ''.join(f'- {x[:230]}\n' for x in seen[:14]) + (f'- …and {len(seen)-14} more matching sentences\n' if len(seen) > 14 else ''))
+        o.append(f'\n## {s["short"]} (`/{s["slug"]}/`)\n' + ''.join(f'- {x[:230]}\n' for x in seen[:14]) + (f'- â€¦and {len(seen)-14} more matching sentences\n' if len(seen) > 14 else ''))
     o.append('\n## Site-wide items\n- Doctor name differs across materials: bio says "Dr. Ashwini Jadhav", desk plate "Dr. Ashwinie P Kashid", signage "Dr.Ashwinie P Kashid, BPTH, MOTPT, MIAP". Edit `CFG` in build.py.\n- Bio claims "over 15 years" and "thousands of patients": supplied by the clinic, used verbatim.\n- Primary phone number is +91 92841 33562.\n- PDF placeholders `+91-XXXXXXXXXX` were replaced with the primary number.\n- Domain in `CFG[\'site\']` is a placeholder; sitemap, canonicals and schema URLs use it.\n- Google Maps embed uses an address query (no map link was supplied).\n- Opening hours, email, privacy policy and terms are placeholders.\n- Hero and gallery use the real clinic photos. The four promotional banners (AI-generated models) are in assets/hero but unused on pages.\n')
     for post in BLOGS:
         o.append(f'\n## Blog: {post["title"]} (`/blog/{post["slug"]}/`)\n- The supplied article includes clinical and operational claims about qualifications, equipment, outcomes, session duration, service coverage and appointment availability; verify these with the clinic before publishing.\n')
